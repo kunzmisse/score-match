@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>TRIBUNE – Espace membres</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tribune.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="wrap">
+  <header class="nav">
+    <div class="nav-l">
+      <button id="burger" class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      <a class="brand" href="index.html"><img src="logo.svg" alt="">TRIBUNE</a>
+    </div>
+  </header>
+  <div class="scrim" id="scrim"></div>
+  <nav class="drawer" id="drawer" aria-label="Menu principal">
+    <div class="who" id="who"></div>
+    <button class="btn small ghost" id="n-m" type="button" hidden>Matchs</button>
+    <button class="btn small ghost" id="n-c" type="button" hidden>Salon général</button>
+    <button class="btn small ghost" id="n-b" type="button" hidden>Classement</button>
+    <button class="btn small gold" id="n-adm" type="button" hidden>Admin</button>
+    <button class="btn small" id="n-in" type="button">Connexion</button>
+    <button class="btn small ghost" id="n-out" type="button" hidden>Quitter</button>
+    <a class="btn small ghost" href="index.html">Accueil</a>
+  </nav>
+  <main>
+  <section class="view" data-view="auth">
+    <div class="panel form">
+      <h2 id="a-title">Connexion</h2>
+      <form id="a-form">
+        <div id="a-pseudo-box" hidden><label for="a-pseudo">Pseudo (3 à 20 lettres, chiffres ou _)</label><input id="a-pseudo" type="text" autocomplete="username"></div>
+        <label for="a-mail">E-mail</label><input id="a-mail" type="text" inputmode="email" autocomplete="email">
+        <label for="a-pass">Mot de passe (8 caractères minimum)</label><input id="a-pass" type="password" autocomplete="current-password">
+        <p><button class="btn gold" type="submit" id="a-go">Se connecter</button></p>
+      </form>
+      <button class="btn small ghost" id="a-switch" type="button">Créer un compte</button>
+    </div>
+  </section>
+  <section class="view" data-view="pending" hidden>
+    <div class="panel form"><h2>Demande en attente</h2><p class="intro" id="pend-msg">Ton compte doit être validé par l’administrateur. Reviens un peu plus tard.</p><button class="btn small ghost" id="pend-reload" type="button">Vérifier à nouveau</button></div>
+  </section>
+  <section class="view" data-view="matches" hidden>
+    <h2>Matchs</h2>
+    <p class="intro" id="m-empty" hidden>Aucun match pour le moment. La liste se remplit quand le serveur de scores est lancé.</p>
+    <div class="grid" id="m-list"></div>
+  </section>
+  <section class="view" data-view="chat" hidden>
+    <h2 id="chat-title">Salon général</h2>
+    <div class="chatbox" id="chatbox"></div>
+    <div class="sendrow"><input id="chat-in" type="text" maxlength="300" placeholder="Écris un message" aria-label="Message"><button class="btn gold" id="chat-send" type="button">Envoyer</button></div>
+  </section>
+  <section class="view" data-view="board" hidden>
+    <h2>Classement</h2><div id="board"></div>
+  </section>
+  <section class="view" data-view="admin" hidden>
+    <h2>Espace admin</h2>
+    <div class="stats" id="stats"></div>
+    <h3>Membres</h3><div id="users"></div>
+  </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
