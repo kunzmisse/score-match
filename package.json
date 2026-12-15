@@ -1,7 +1,0 @@
-{
-  "name": "tribune-sync",
-  "version": "1.0.0",
-  "license": "UNLICENSED",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
